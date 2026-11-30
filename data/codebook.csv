@@ -1,0 +1,42 @@
+variable_name,description,type,values_or_range,NA_condition,notes
+X,Row index (sequential),integer,1–5351 (CAN); 1–4200 (JAP),None,Not meaningful for analysis; artefact of CSV export
+pid,Original participant ID from survey platform,character/integer,Large integers (CAN); smaller integers (JAP),None,Private identifier — do not use for analysis. id is the anonymised equivalent.
+id,Anonymised participant identifier,integer,1–225 (CAN); 1–155 (JAP),None,Use this variable to identify participants. Each participant has multiple rows (one per survey).
+time,Hours since the participant's first completed survey,numeric,0–202 h (CAN); 0–157 h (JAP),None,Used as the time variable in CT-SEM. t=0 is the first completed survey per person; subsequent prompts have positive values.
+start_es,Timestamp when the survey was opened,datetime (character),Oct 2021 (CAN); Feb–Mar 2023 (JAP),None,Calendar date and time (YYYY-MM-DD HH:MM:SS). Canada collected Oct 2021 (during COVID-19); Japan collected Feb 2023 (post-pandemic).
+sm_used_30m,Social media platforms used in the past 30 minutes,character (comma-separated codes),See platform code table below,None,"Multiple values possible (e.g., ""1,3,4""). Codes differ slightly between countries — see notes for Japan corrections."
+sm_binary,Any social media use in the past 30 minutes,binary,0 = no; 1 = yes,None,Derived from sm_used_30m: 0 if only code 10 (None) selected; 1 otherwise.
+inperson_30m,Whether the participant had any in-person social interaction in the past 30 minutes,integer,1 = yes (had in-person interaction); 2 = no (no interaction),Present for surveys where the question was asked; NA otherwise,Direct survey response. interacted_binary is the derived 0/1 version.
+interacted_binary,In-person social interaction indicator,binary,0 = no; 1 = yes,None,Derived from inperson_30m: 1 if inperson_30m=1; 0 if inperson_30m=2 or NA. Used as the predictor in CT-SEM social interaction models.
+spane_b,SPANE-B (overall affect balance),integer,–24 to +24,None,SPANE-B = SPANE-P minus SPANE-N. Higher values = more positive affect. Sum of 12 items rated 1–5; range before differencing: 6–30 per subscale.
+spane_p,SPANE-P (positive affect subscale),integer,6–30,None,Sum of 6 positive-affect items (positive; good; pleasant; happy; joyful; contented) each rated 1–5.
+spane_n,SPANE-N (negative affect subscale),integer,6–30,None,Sum of 6 negative-affect items (negative; bad; unpleasant; sad; afraid; angry) each rated 1–5.
+belonging,Sense of belonging (sum score),integer,2–10,None,"Sum of two items (each 1–5): ""I felt like I belonged to a community of like-minded people"" and ""I felt like I was valued and respected in a community"". Higher = stronger belonging."
+distract,SM use motive: Distraction,binary,0 = not endorsed; 1 = endorsed,NA when sm_binary = 0 (SM not used that survey),Asked only on surveys where SM was used. Participants selected all motives that applied.
+entertain,SM use motive: Entertainment,binary,0 = not endorsed; 1 = endorsed,NA when sm_binary = 0,Asked only on surveys where SM was used.
+promote,SM use motive: Self-promotion,binary,0 = not endorsed; 1 = endorsed,NA when sm_binary = 0,Asked only on surveys where SM was used.
+information,SM use motive: Information-seeking,binary,0 = not endorsed; 1 = endorsed,NA when sm_binary = 0,Asked only on surveys where SM was used.
+interact,SM use motive: Social interaction,binary,0 = not endorsed; 1 = endorsed,NA when sm_binary = 0,Asked only on surveys where SM was used.
+creative,"SM behaviour: Creative use (posting, creating content)",binary,0 = not endorsed; 1 = endorsed,NA when sm_binary = 0,"Asked only on surveys where SM was used. Composite of creative/posting behaviours across platforms (e.g., posting photos, writing posts)."
+passive,SM behaviour: Passive viewing (scrolling/consuming),binary,0 = not endorsed; 1 = endorsed,NA when sm_binary = 0,"Composite of passive consumption behaviours (e.g., scrolling feed, watching videos without interacting)."
+reactive,"SM behaviour: Reacting to others (liking, commenting)",binary,0 = not endorsed; 1 = endorsed,NA when sm_binary = 0,"Composite of reactive behaviours (e.g., liking, commenting on others' content)."
+connecting,SM behaviour: Connecting with others (messaging),binary,0 = not endorsed; 1 = endorsed,NA when sm_binary = 0,"Composite of direct-messaging behaviours (e.g., sending/receiving private messages or group chats)."
+communication_platforms,Used a communication-focused platform in the past 30 minutes,binary,0 = no; 1 = yes,None,"Derived from sm_used_30m. Canada: codes 4 (Snapchat), 7 (WhatsApp), 8 (WeChat), and any Other codes that resolve to iMessage/Messenger/Zoom/FaceTime. Japan: codes 8 (LINE), 4 (Snapchat), 7 (WhatsApp), 12 (Discord), and similar Other codes."
+public_platforms,Used a feed-based/public platform in the past 30 minutes,binary,0 = no; 1 = yes,None,"Derived from sm_used_30m. Canada: codes 1 (Instagram), 2 (Facebook), 3 (TikTok), 5 (Reddit), 6 (Twitter/X). Japan: codes 1 (Instagram), 2 (Facebook), 3 (TikTok), 5 (Yahoo! Chiebukuro), 6 (Twitter/X), 11 (YouTube)."
+,,,,,
+,,,,,
+Platforms code,,,,,
+code,canada_label,japan_label,platform_type,notes,
+1,Instagram,Instagram,Public/feed,Same in both countries,
+2,Facebook,Facebook,Public/feed,Same in both countries,
+3,TikTok,TikTok,Public/feed,Same in both countries,
+4,Snapchat,Snapchat,Communication,Same in both countries,
+5,Reddit,Yahoo! Chiebukuro,Public/feed,,
+6,Twitter / X,Twitter / X,Public/feed,Same in both countries,
+7,WhatsApp,WhatsApp,Communication,Same in both countries,
+8,WeChat,LINE,Communication,,
+9,Other,Other,Unclassified,"Free-text; Canadian participants cited YouTube, Discord, iMessage, Messenger, Zoom, FaceTime under this code",
+10,None (no SM use),None (no SM use),–,sm_binary = 0 when only code 10 is selected,
+11,–,YouTube,Public/feed,Japan only; not an option in the Canadian survey,
+12,–,Discord,Communication,Japan only; not an option in the Canadian survey,
+,,,,,
